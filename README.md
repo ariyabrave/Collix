@@ -61,7 +61,6 @@ This repository currently contains the public roadmap site, not the full Collix 
 
 Milestone statuses are set in the `STATUS` object near the end of `index.html`. Use `done`, `in-progress`, or `planned`.
 
-To publish the roadmap with GitHub Pages, open **Settings → Pages**, choose **Deploy from a branch**, select `main` and `/(root)`, then save.
 
 ## ✧ Project
 
