@@ -1,0 +1,421 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap");
+
+:root {
+  color-scheme: dark;
+  --background: #090b12;
+  --surface: #10131d;
+  --surface-hover: #141925;
+  --text: #f0f2f7;
+  --muted: #8d93a4;
+  --faint: #606779;
+  --border: rgba(170, 182, 214, 0.11);
+  --accent: #a68bff;
+  --accent-bright: #c4b4ff;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "DM Sans", sans-serif;
+  --font-mono: "DM Mono", monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 82% 9%, rgba(114, 81, 212, 0.105), transparent 34rem),
+    radial-gradient(ellipse at 7% 48%, rgba(44, 75, 141, 0.065), transparent 32rem),
+    var(--background);
+  color: var(--text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+body::before {
+  position: fixed;
+  z-index: -1;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.18' filter='url(%23n)'/%3E%3C/svg%3E");
+  content: "";
+  inset: 0;
+  opacity: 0.12;
+}
+
+.page-shell {
+  width: min(100% - 64px, 930px);
+  margin-inline: auto;
+}
+
+.site-header {
+  display: flex;
+  min-height: 82px;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.07em;
+  text-decoration: none;
+}
+
+.wordmark-period {
+  margin-left: -10px;
+  color: var(--accent);
+}
+
+.wordmark-icon {
+  display: flex;
+  width: 23px;
+  height: 23px;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  border: 1px solid rgba(166, 139, 255, 0.38);
+  border-radius: 7px;
+  background: rgba(166, 139, 255, 0.1);
+  transform: rotate(-8deg);
+}
+
+.wordmark-icon span {
+  width: 2px;
+  border-radius: 3px;
+  background: var(--accent-bright);
+}
+
+.wordmark-icon span:nth-child(1),
+.wordmark-icon span:nth-child(3) {
+  height: 6px;
+}
+
+.wordmark-icon span:nth-child(2) {
+  height: 11px;
+}
+
+.header-label,
+.eyebrow,
+.meta-label,
+.meta-caption,
+.step-number,
+.badge {
+  font-family: var(--font-mono);
+}
+
+.header-label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #a2a8b8;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+}
+
+.live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #8b74e6;
+  box-shadow: 0 0 10px rgba(166, 139, 255, 0.7);
+}
+
+.hero {
+  padding: 88px 0 48px;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin: 0 0 24px;
+  color: var(--accent-bright);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+}
+
+.eyebrow-line {
+  width: 24px;
+  height: 1px;
+  background: var(--accent);
+}
+
+h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(44px, 7.3vw, 72px);
+  font-weight: 500;
+  letter-spacing: -0.075em;
+  line-height: 0.99;
+}
+
+h1 span {
+  color: var(--accent-bright);
+}
+
+.hero-copy {
+  max-width: 570px;
+  margin: 24px 0 0;
+  color: #a4a9b8;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.roadmap-meta {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-top: 55px;
+}
+
+.meta-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #e2ddf6;
+  font-size: 10px;
+  letter-spacing: 0.11em;
+}
+
+.meta-spark {
+  color: var(--accent);
+  font-size: 15px;
+}
+
+.meta-divider {
+  width: 1px;
+  height: 15px;
+  background: rgba(170, 182, 214, 0.22);
+}
+
+.meta-caption {
+  color: var(--faint);
+  font-size: 10px;
+}
+
+.meta-caption span {
+  margin-inline: 3px;
+  color: #a099bb;
+}
+
+.roadmap {
+  padding: 8px 0 84px;
+}
+
+.timeline {
+  position: relative;
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0 0 0 34px;
+  list-style: none;
+}
+
+.timeline::before {
+  position: absolute;
+  top: 20px;
+  bottom: 20px;
+  left: 7px;
+  width: 1px;
+  background: linear-gradient(to bottom, rgba(166, 139, 255, 0.72), rgba(91, 101, 133, 0.2) 12%, rgba(91, 101, 133, 0.2) 88%, rgba(166, 139, 255, 0.4));
+  content: "";
+}
+
+.timeline-item {
+  position: relative;
+  min-width: 0;
+}
+
+.timeline-marker {
+  position: absolute;
+  top: 29px;
+  left: -32px;
+  width: 9px;
+  height: 9px;
+  border: 2px solid #7361b0;
+  border-radius: 50%;
+  background: var(--background);
+  box-shadow: 0 0 0 4px var(--background);
+}
+
+.timeline-item[data-step="planning"] .timeline-marker {
+  border-color: var(--accent-bright);
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--background), 0 0 15px rgba(166, 139, 255, 0.7);
+}
+
+.milestone-card {
+  padding: 20px 24px 21px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: linear-gradient(110deg, rgba(18, 21, 32, 0.94), rgba(14, 17, 26, 0.82));
+  transition: background 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.milestone-card:hover {
+  transform: translateX(3px);
+  border-color: rgba(166, 139, 255, 0.25);
+  background: var(--surface-hover);
+}
+
+.card-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.step-number {
+  color: #666d80;
+  font-size: 10px;
+  letter-spacing: 0.09em;
+}
+
+.badge {
+  min-height: 23px;
+  padding: 4px 9px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  font-size: 9px;
+  letter-spacing: 0.045em;
+  white-space: nowrap;
+}
+
+.badge-done {
+  border-color: rgba(90, 211, 157, 0.24);
+  background: rgba(90, 211, 157, 0.09);
+  color: #75d8ab;
+}
+
+.badge-progress {
+  border-color: rgba(166, 139, 255, 0.32);
+  background: rgba(166, 139, 255, 0.12);
+  color: #c4b4ff;
+}
+
+.badge-planned {
+  border-color: rgba(154, 164, 185, 0.17);
+  background: rgba(154, 164, 185, 0.06);
+  color: #9299aa;
+}
+
+.milestone-card h2 {
+  margin: 13px 0 5px;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.4;
+}
+
+.milestone-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.site-footer {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 25px 0 34px;
+  border-top: 1px solid var(--border);
+}
+
+.footer-mark {
+  flex: 0 0 auto;
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.06em;
+}
+
+.site-footer p {
+  max-width: 690px;
+  margin: 1px 0 0;
+  color: #777e90;
+  font-size: 11px;
+  line-height: 1.75;
+}
+
+@media (max-width: 600px) {
+  .page-shell {
+    width: min(100% - 36px, 930px);
+  }
+
+  .site-header {
+    min-height: 68px;
+  }
+
+  .header-label {
+    font-size: 9px;
+  }
+
+  .hero {
+    padding: 66px 0 39px;
+  }
+
+  .hero-copy {
+    margin-top: 19px;
+    font-size: 14px;
+  }
+
+  .roadmap-meta {
+    gap: 10px;
+    margin-top: 40px;
+  }
+
+  .meta-label,
+  .meta-caption {
+    font-size: 9px;
+  }
+
+  .timeline {
+    gap: 10px;
+    padding-left: 26px;
+  }
+
+  .timeline::before {
+    left: 5px;
+  }
+
+  .timeline-marker {
+    left: -25px;
+    width: 8px;
+    height: 8px;
+  }
+
+  .milestone-card {
+    padding: 17px 17px 18px;
+  }
+
+  .milestone-card h2 {
+    font-size: 16px;
+  }
+
+  .site-footer {
+    gap: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
